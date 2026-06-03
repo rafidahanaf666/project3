@@ -1,37 +1,12 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/RNukvtFO)
 # Project 3: Pathfinder
-
-> Student note: You must complete this README. Do not leave the TODO text in your final submission.
 
 ## Map Theme
 
-TODO: Describe your map theme.
+This project models a festival navigation system using a weighted undirected graph.
 
-Examples:
-
-- campus map
-- game world
-- museum
-- festival
-- delivery route
-- subway/bus route
-- fantasy village
+Visitors can use the graph to explore different festival locations and find the shortest route between them.
 
 ## Map Picture
-
-TODO: Add your drawn map image here.
-
-Required:
-
-```md
-![Project map](assets/map.png)
-```
-
-Your map picture should show:
-
-- all nodes/locations,
-- all edges/connections,
-- all edge weights.
 
 ![Project map](assets/map.png)
 
@@ -39,52 +14,39 @@ Your map picture should show:
 
 ### Nodes
 
-TODO: Explain what your nodes represent.
+Each node represents a location in the festival:
 
-Example:
-
-```text
-Each node is a location in my fantasy village.
-```
+- Gate
+- Food Court
+- Main Stage
+- Rest Area
+- First Aid
+- Game Booth
 
 ### Edges
 
-TODO: Explain what your edges represent.
+Each edge represents a walkable path between two festival locations.
 
-Example:
-
-```text
-Each edge is a path between two locations.
-```
+Because the graph is undirected, every path can be traveled in both directions.
 
 ### Weights
 
-TODO: Explain what your weights represent.
-
-Example:
-
-```text
-Each weight is the walking time in minutes.
-```
+Each weight represents the walking time in minutes between locations.
 
 ## Features Implemented
 
-Check the features you completed:
-
-- [ ] Load graph from JSON
-- [ ] Get neighbors
-- [ ] BFS traversal
-- [ ] Dijkstra shortest distances
-- [ ] Shortest path reconstruction
-- [ ] Demo function
-- [ ] Extra tests
-- [ ] Stretch feature: TODO
+- [x] Load graph from JSON
+- [x] Get neighbors
+- [x] BFS traversal
+- [x] Dijkstra shortest distances
+- [x] Shortest path reconstruction
+- [x] Demo function
+- [x] Extra tests
+- [x] Stretch feature: Additional edge-case testing
 
 ## How to Run
 
-TODO: Explain how to run your project.
-
-Example:
+Run the project with:
 
 ```bash
 python src/project.py
@@ -92,9 +54,7 @@ python src/project.py
 
 ## How to Test
 
-TODO: Explain how to run the tests.
-
-Example:
+Run the tests with:
 
 ```bash
 pytest -q
@@ -107,111 +67,102 @@ pytest -q
 Time:
 
 ```text
-TODO
+O(V + E)
 ```
 
 Space:
 
 ```text
-TODO
+O(V)
 ```
 
 Explanation:
 
-TODO: Explain why BFS has this complexity.
+BFS visits each node at most once and examines each edge at most once. The queue and visited set store at most V nodes.
 
 ### Dijkstra
 
 Time:
 
 ```text
-TODO
+O((V + E) log V)
 ```
 
 Space:
 
 ```text
-TODO
+O(V)
 ```
 
 Explanation:
 
-TODO: Explain why Dijkstra has this complexity.
+Dijkstra's algorithm uses a priority queue (`heapq`). Heap operations require O(log V) time, resulting in O((V + E) log V) overall complexity.
 
 ### Shortest Path Reconstruction
 
 Time:
 
 ```text
-TODO
+O(P)
 ```
 
 Space:
 
 ```text
-TODO
+O(P)
 ```
 
 Explanation:
 
-TODO: Explain the complexity of rebuilding the path.
+The path is rebuilt by following the previous-node links from the target back to the start. P is the number of nodes in the returned path.
 
 ## Edge Cases
 
-Check the edge cases your project handles:
-
-- [ ] Empty graph
-- [ ] Missing start node
-- [ ] Missing target node
-- [ ] Start equals target
-- [ ] Unreachable target
-- [ ] Graph with a cycle
-- [ ] Graph with one node
-- [ ] Disconnected graph
-- [ ] Multiple possible paths
-- [ ] Zero weight rejected
-- [ ] Negative weight rejected
+- [x] Empty graph
+- [x] Missing start node
+- [x] Missing target node
+- [x] Start equals target
+- [x] Unreachable target
+- [x] Graph with a cycle
+- [x] Graph with one node
+- [x] Disconnected graph
+- [x] Multiple possible paths
+- [x] Zero weight rejected
+- [x] Negative weight rejected
 
 Add notes about edge cases here:
 
-TODO
+The program safely handles missing nodes and unreachable destinations by returning empty results. Invalid weights such as zero or negative values raise ValueError. Cycles do not cause infinite loops because BFS and Dijkstra track visited nodes and distances.
 
 ## Known Limitations
 
-TODO: Explain anything your project does not handle yet.
-
-Examples:
-
-- Does not support directed graphs.
-- Does not support negative weights.
-- Does not use a GUI.
-- Tie paths may return one valid shortest path, not all shortest paths.
+- Only supports undirected graphs.
+- Does not support negative edge weights.
+- Does not provide a graphical user interface.
+- When multiple shortest paths have the same cost, only one valid shortest path is returned.
 
 ## Assistance & Sources
 
-You must complete this section.
-
 ### AI Used?
 
-TODO: Yes / No
+Yes
 
 ### What AI Helped With
 
-TODO: Explain what AI helped with, if anything.
+AI helped with:
 
-Examples:
-
-- explaining Dijkstra,
-- debugging test failures,
-- suggesting edge cases,
-- improving README wording.
+- Explaining Dijkstra's algorithm
+- Reviewing BFS logic
+- Suggesting edge cases
+- Improving README wording
+- Debugging project structure issues
 
 ### Other Sources
 
-TODO: List any websites, videos, books, classmates, or course materials used.
+- Course lecture notes
+- Python documentation for:
+  - collections.deque
+  - heapq
+  - json
 
-If none, write:
-
-```text
-No outside sources used.
-```
+No other outside sources used.
